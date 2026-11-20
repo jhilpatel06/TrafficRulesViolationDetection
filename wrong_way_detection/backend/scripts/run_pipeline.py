@@ -37,23 +37,19 @@ def save_experiment_config(config):
     tracker_config = config["tracker_config"]
 
     record = {
-        "exp_name": config.get("experiment_name", ""),
-        "lane_right": json.dumps(lane_directions.get("right", [])),
-        "lane_left": json.dumps(lane_directions.get("left", [])),
+        "exp_name": config["experiment_name"],
+        "lane_right": json.dumps(lane_directions["right"]),
+        "lane_left": json.dumps(lane_directions["left"]),
         "hist_window": wrong_way["history_window"],
         "min_disp": wrong_way["min_displacement"],
         "dir_thresh": wrong_way["direction_threshold"],
         "req_frames": wrong_way["required_consecutive_frames"],
         "conf": detector_config["confidence"],
         "iou": detector_config["iou"],
-        "track_activation_threshold": tracker_config.get(
-            "track_activation_threshold", 0.25
-        ),
-        "lost_track_buffer": tracker_config.get("lost_track_buffer", 30),
-        "minimum_matching_threshold": tracker_config.get(
-            "minimum_matching_threshold", 0.8
-        ),
-        "frame_rate": tracker_config.get("frame_rate", 30),
+        "track_activation_threshold": tracker_config["track_activation_threshold"],
+        "lost_track_buffer": tracker_config["lost_track_buffer"],
+        "minimum_matching_threshold": tracker_config["minimum_matching_threshold"],
+        "frame_rate": tracker_config["frame_rate"],
     }
 
     fieldnames = list(record.keys())

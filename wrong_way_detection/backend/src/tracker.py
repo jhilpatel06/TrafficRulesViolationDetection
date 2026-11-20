@@ -7,8 +7,6 @@ from trackers import ByteTrackTracker
 
 
 class Track:
-    """Lightweight container so run_pipeline stays unchanged."""
-    # Added "history" to slots
     __slots__ = ("track_id", "bbox", "class_name", "confidence", "history")
 
     def __init__(self, track_id, bbox, class_name, confidence=1.0, history=None):
@@ -16,15 +14,12 @@ class Track:
         self.bbox = bbox                 # (x1, y1, x2, y2)
         self.class_name = class_name
         self.confidence = confidence
-        # Store as a tuple so it's immutable once passed to the pipeline
         self.history = history if history is not None else ()
 
 
 class VehicleTracker:
     def __init__(
         self,
-        max_disappeared: int = 30,
-        max_distance: float = 0.5,
         track_activation_threshold: float = 0.25,
         minimum_consecutive_frames: int = 1,
         **kwargs,

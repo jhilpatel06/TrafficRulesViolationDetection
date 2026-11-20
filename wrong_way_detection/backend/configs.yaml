@@ -41,11 +41,11 @@ detector_config:
   device: cpu # cpu/cuda
 
 tracker_config:
-  track_activation_threshold: 0.1
+  track_activation_threshold: 0.7
   lost_track_buffer: 30
   minimum_matching_threshold: 0.4
   frame_rate: 30
 
 video_path: "data/traffic.mp4"
 experiment_name: "removed_trail"
-save_result: yes   # yes/no
+save_result: no   # yes/no

@@ -72,11 +72,6 @@ class VehicleDetector:
 
     @property
     def allowed_class_names(self) -> set[str]:
-        """Class-name strings corresponding to `vehicle_class_ids`.
-
-        Returns every YOLO class name if `vehicle_class_ids` is None,
-        otherwise the subset named by the config.
-        """
         if self.vehicle_class_ids is None:
             return set(self.model.names.values())
         return {self.model.names[i] for i in self.vehicle_class_ids}
