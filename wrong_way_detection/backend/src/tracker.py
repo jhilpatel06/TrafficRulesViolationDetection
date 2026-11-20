@@ -30,7 +30,7 @@ class VehicleTracker:
             minimum_consecutive_frames=minimum_consecutive_frames,
         )
         
-        # NEW: Dictionary to store centroid histories per track ID
+        # Dictionary to store centroid histories per track ID
         self._histories = {}
         # Keep last 15 frames (~0.5 second at 30fps)
         self._max_history_len = 15
@@ -78,12 +78,12 @@ class VehicleTracker:
                     track_id=track_id,
                     bbox=(x1, y1, x2, y2),
                     class_name=str(tracked.data["class_name"][i]),
-                    history=tuple(self._histories[track_id]) # NEW: Pass the trail
+                    history=tuple(self._histories[track_id])
                 )
             )
             
-        # Optional cleanup: clear history for tracks that disappeared
-        # (ByteTrack keeps lost tracks internally, but we only need trails for active ones on screen)
+        # clear history for tracks that disappeared
+        # ByteTrack keeps lost tracks internally, but we only need trails for active ones on screen)
         for old_id in list(self._histories.keys()):
             if old_id not in active_ids:
                 del self._histories[old_id]
